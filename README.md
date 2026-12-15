@@ -79,3 +79,21 @@ Code: [`ldp/mechanisms.py`](ldp/mechanisms.py). Each mechanism has `encode` (one
 - **Simulation**: where the parts of a report are independent, the server's totals are sampled directly from the corresponding binomial distributions instead of generating a million reports. This is exact, and a test compares it with encoding every user individually.
 
 ---
+
+## 4. Results
+
+Full tables: [`results/tables.md`](results/tables.md).
+
+### 4.1 The guarantee
+
+Worst-case likelihood ratio at 1,024 items, from each mechanism's own probabilities:
+
+| ε | e^ε | All five mechanisms |
+|---:|---:|---:|
+| 0.5 | 1.6487 | 1.6487 |
+| 2 | 7.3891 | 7.3891 |
+| 8 | 2980.96 | 2980.96 |
+
+Separately, a brute-force check lists every possible report on a four-item domain, computes its exact probability under each item, and takes the largest ratio over all pairs. For all five mechanisms it never exceeds e^ε.
+
+It is worth reading the middle row plainly: at ε = 2 a report can be 7.4 times likelier under one item than another. At ε = 8, nearly 3,000 times: with 1,024 items, randomized response then tells the truth 74% of the time. Large ε is weak privacy.
