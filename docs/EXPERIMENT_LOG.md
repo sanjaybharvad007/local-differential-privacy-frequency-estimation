@@ -33,3 +33,11 @@ The bulk simulator for large domains scattered non-truthful reports over all d i
 - Central model 600 to 700 times more accurate than the best local mechanism at ε ≤ 2, 80 times at ε = 8.
 - Randomized response error doubles per fourfold growth in items (0.50 at 1,024; 4.00 at 65,536).
 - Clipping negatives: error down 25 to 29%; total count up to 133% to 725% of users.
+
+## Not done
+
+- Repeated reports and privacy budget accounting.
+- Discovering unknown strings.
+- An inference attack.
+- Numeric data; shuffle and secure-aggregation models.
+- Real telemetry.
