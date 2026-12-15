@@ -20,3 +20,13 @@ Every direct mechanism reduces to: an observed total c for an item is the sum of
 | Optimized unary | 1/2 | 1 / (e^ε + 1) |
 
 The optimized encoding comes from minimising that variance for rare items subject to the privacy constraint: it accepts a noisier "one" in exchange for a much quieter "zero", which matters because almost every bit is a zero.
+
+## Count mean sketch
+
+Client: choose j uniformly from k hash functions; v = −1 everywhere except +1 at h_j(item); flip each entry with probability 1 / (e^(ε/2) + 1); send (j, v).
+
+Server: with c = (e^(ε/2) + 1) / (e^(ε/2) − 1), add k·(c/2·v + 1/2) to row j. The scaling turns each entry back into an unbiased 0-or-1 indicator of "this device's item is in this bucket", times k because only one row in k is used per device.
+
+Estimate: average the item's bucket over the k rows, subtract n/m (the expected contribution of other items landing there by chance), and multiply by m/(m−1).
+
+Two items differ in at most two entries of v, each contributing a ratio of (1−f)/f with f the flip probability, hence the ε/2.
