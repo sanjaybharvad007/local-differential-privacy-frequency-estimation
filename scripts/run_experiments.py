@@ -53,3 +53,34 @@ def exp_epsilon(repeats):
             r, _ = measure(name, counts, eps, repeats)
             rows.append(dict(r, mechanism=name, epsilon=eps))
     return {"users": 1_000_000, "items": 1024, "rows": rows}
+
+
+def exp_users(repeats):
+    rows = []
+    for n in (1_000, 10_000, 100_000, 1_000_000, 3_000_000):
+        counts = data.zipf_counts(n, 1024, seed=2)
+        for name in ("rr", "oue", "cms", "hcms"):
+            r, _ = measure(name, counts, 2.0, max(4, repeats // 2))
+            rows.append(dict(r, mechanism=name, users=n))
+    return {"epsilon": 2.0, "items": 1024, "rows": rows}
+
+
+def exp_domain(repeats):
+    rows = []
+    for d in (16, 64, 256, 1024, 4096, 16384, 65536):
+        counts = data.zipf_counts(1_000_000, d, seed=3)
+        for name in ("rr", "oue", "cms", "hcms"):
+            r, _ = measure(name, counts, 2.0, max(4, repeats // 4))
+            rows.append(dict(r, mechanism=name, items=d))
+    return {"epsilon": 2.0, "users": 1_000_000, "rows": rows}
+
+
+def exp_sketch(repeats):
+    counts = data.zipf_counts(1_000_000, 16384, seed=4)
+    rows = []
+    for m in (64, 256, 1024, 4096):
+        for k in (4, 16, 64, 256):
+            r, _ = measure("cms", counts, 4.0, max(4, repeats // 4), k=k, m=m)
+            rows.append(dict(r, k=k, m=m))
+    exact, _ = measure("oue", counts, 4.0, max(4, repeats // 4))
+    return {"epsilon": 4.0, "users": 1_000_000, "items": 16384, "rows": rows, "unary_encoding": exact}
