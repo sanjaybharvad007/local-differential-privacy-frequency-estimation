@@ -118,3 +118,68 @@ class UnaryEncoding:
         counts = np.asarray(counts, np.float64)
         n = counts.sum()
         return (counts * self.p * (1 - self.p) + (n - counts) * self.q * (1 - self.q)) / (self.p - self.q) ** 2
+
+
+class _Sketch:
+    """Shared by the two sketch mechanisms: k hash functions onto m buckets."""
+
+    def __init__(self, d, epsilon, k, m, seed):
+        self.d, self.epsilon, self.k, self.m = d, epsilon, k, m
+        rng = np.random.default_rng(seed)
+        self.a = rng.integers(1, PRIME, k, dtype=np.int64)
+        self.b = rng.integers(0, PRIME, k, dtype=np.int64)
+        items = np.arange(d, dtype=np.int64)
+        self.h = ((self.a[:, None] * items[None, :] + self.b[:, None]) % PRIME % m).astype(np.int64)   # [k, d]
+
+    def estimate(self, sketch, n):
+        """Average the item's bucket over the k rows and remove the share
+        that other items contribute by colliding with it."""
+        rows = np.arange(self.k)[:, None]
+        mean = sketch[rows, self.h].mean(axis=0)
+        return (self.m / (self.m - 1)) * (mean - n / self.m)
+
+
+class CountMeanSketch(_Sketch):
+    """Apple's count mean sketch. A device picks one of k hash functions at
+    random, writes its item's bucket as a vector of m entries (+1 in the
+    bucket, -1 elsewhere), flips each entry with probability
+    1 / (e^(eps/2) + 1), and sends the vector with the function's index.
+    One report is m bits, however large the domain."""
+
+    name = "count mean sketch"
+
+    def __init__(self, d, epsilon, k=64, m=1024, seed=0):
+        super().__init__(d, epsilon, k, m, seed)
+        self.flip = 1.0 / (math.exp(epsilon / 2) + 1)
+        self.c = (math.exp(epsilon / 2) + 1) / (math.exp(epsilon / 2) - 1)
+
+    def bits(self):
+        return self.m + math.ceil(math.log2(self.k))
+
+    def worst_ratio(self):
+        return ((1 - self.flip) / self.flip) ** 2   # two items differ in two entries
+
+    def encode(self, item, rng):
+        j = int(rng.integers(self.k))
+        v = -np.ones(self.m)
+        v[self.h[j, item]] = 1
+        v[rng.random(self.m) < self.flip] *= -1
+        return j, v
+
+    def aggregate(self, reports):
+        sketch = np.zeros((self.k, self.m))
+        for j, v in reports:
+            sketch[j] += self.k * (self.c / 2 * v + 0.5)
+        return sketch
+
+    def collect(self, counts, rng):
+        counts = np.asarray(counts)
+        sketch = np.zeros((self.k, self.m))
+        per_row = rng.multinomial(counts, np.full(self.k, 1.0 / self.k))   # [d, k]: users of each item per hash function
+        for j in range(self.k):
+            in_bucket = np.bincount(self.h[j], weights=per_row[:, j], minlength=self.m).astype(np.int64)
+            users = int(in_bucket.sum())
+            plus = rng.binomial(in_bucket, 1 - self.flip) + rng.binomial(users - in_bucket, self.flip)
+            total = 2 * plus - users   # sum over users of the +-1 entry
+            sketch[j] = self.k * (self.c / 2 * total + users / 2)
+        return sketch
