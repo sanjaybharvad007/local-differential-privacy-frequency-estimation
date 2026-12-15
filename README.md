@@ -69,3 +69,13 @@ The sketches trade exactness for size. An item is identified only by its bucket 
 Code: [`ldp/mechanisms.py`](ldp/mechanisms.py). Each mechanism has `encode` (one device), `aggregate` and `estimate` (the server), and `collect`, which simulates all users at once.
 
 ---
+
+## 3. Setup
+
+- **Populations**: n users over d items with Zipf-distributed popularity (exponent 1.1); and for the word experiment, 1,000,000 users each holding one word drawn from the frequencies of the 4,096 most common words in the Python standard library's source.
+- **Defaults**: 1,000,000 users, 1,024 items, sketches with 64 hash functions and 1,024 buckets.
+- **Error** is the root-mean-square error of an item's estimated count over all items, as a percentage of the number of users: the typical error in an item's estimated share, in percentage points.
+- **Repeats**: up to 20 runs per setting with fresh randomness and, for sketches, fresh hash functions.
+- **Simulation**: where the parts of a report are independent, the server's totals are sampled directly from the corresponding binomial distributions instead of generating a million reports. This is exact, and a test compares it with encoding every user individually.
+
+---
