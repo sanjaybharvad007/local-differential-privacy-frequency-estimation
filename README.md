@@ -141,3 +141,16 @@ For the direct mechanisms each 100-fold increase in users cuts error 10-fold. Th
 | 65,536 | 4.00 (16) | 0.085 (65,536) | 0.116 (1,030) | 0.147 (17) |
 
 This is why sketches exist. For a domain like "any word someone might type", randomized response is useless and unary encoding would send megabytes. A sketch's report size and error do not depend on the domain at all.
+
+### 4.5 Sketch size
+
+Count mean sketch, ε = 4, 16,384 items. Optimized unary encoding on the same data: 0.028 with 16,384 bits per report.
+
+| Buckets | 4 hash functions | 16 | 64 | 256 |
+|---:|---:|---:|---:|---:|
+| 64 | 1.097 | 0.560 | 0.285 | 0.148 |
+| 256 | 0.552 | 0.283 | 0.148 | 0.083 |
+| 1,024 | 0.280 | 0.149 | 0.083 | 0.055 |
+| 4,096 | 0.140 | 0.085 | 0.057 | 0.046 |
+
+Error roughly halves for each fourfold increase in either dimension until privacy noise becomes the limit. More hash functions cost the device nothing (it still uses one); more buckets cost bits per report.
