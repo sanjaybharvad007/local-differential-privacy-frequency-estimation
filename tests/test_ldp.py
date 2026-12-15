@@ -38,3 +38,21 @@ def test_guarantee_by_enumerating_every_report(name, kw):
         assert worst <= math.exp(1.3) * (1 + 1e-9)
         if not kw or len(set(mech.h[0])) > 1:   # a sketch whose hash sends every item to one bucket reveals nothing
             assert worst == pytest.approx(math.exp(1.3), rel=1e-9) or kw
+
+
+@pytest.mark.parametrize("name", ["rr", "sue", "oue"])
+def test_direct_mechanisms_are_unbiased_and_match_their_variance_formula(name):
+    mech = make(name)
+    est = estimates(mech, COUNTS, 400)
+    sd = np.sqrt(mech.variance(COUNTS))
+    assert np.all(np.abs(est.mean(axis=0) - COUNTS) < 4.5 * sd / np.sqrt(400))
+    assert np.allclose(est.std(axis=0), sd, rtol=0.2)
+
+
+@pytest.mark.parametrize("name", ["cms", "hcms"])
+def test_sketches_are_unbiased_over_the_choice_of_hash_functions(name):
+    """With fixed hash functions an item's estimate is shifted by whichever
+    popular items share its buckets. Averaged over hash functions it is not."""
+    est = np.array([estimates(make(name, seed=s), COUNTS, 4, seed=s).mean(axis=0) for s in range(150)])
+    err = est.mean(axis=0) - COUNTS
+    assert np.all(np.abs(err) < 5 * est.std(axis=0) / np.sqrt(150))
