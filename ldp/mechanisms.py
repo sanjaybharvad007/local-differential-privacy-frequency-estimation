@@ -243,3 +243,45 @@ class HadamardSketch(_Sketch):
         raw = np.zeros(self.k * self.m)
         np.add.at(raw, j * self.m + l, self.k * self.c * w)
         return self._finish(raw.reshape(self.k, self.m))
+
+
+class CentralLaplace:
+    """Not local: a trusted server sees the true counts and adds Laplace
+    noise before publishing. The baseline for what trusting the server buys."""
+
+    name = "central model (trusted server)"
+
+    def __init__(self, d, epsilon):
+        self.d, self.epsilon = d, epsilon
+
+    def bits(self):
+        return math.ceil(math.log2(self.d))
+
+    def collect(self, counts, rng):
+        # changing one user's item moves two counts by one: sensitivity 2
+        return np.asarray(counts, np.float64) + rng.laplace(0, 2.0 / self.epsilon, self.d)
+
+    def estimate(self, observed, n):
+        return observed
+
+    def variance(self, counts):
+        return np.full(self.d, 2 * (2.0 / self.epsilon) ** 2)
+
+
+def make(name, d, epsilon, **kw):
+    if name == "rr":
+        return RandomizedResponse(d, epsilon)
+    if name == "sue":
+        return UnaryEncoding(d, epsilon, optimized=False)
+    if name == "oue":
+        return UnaryEncoding(d, epsilon, optimized=True)
+    if name == "cms":
+        return CountMeanSketch(d, epsilon, **kw)
+    if name == "hcms":
+        return HadamardSketch(d, epsilon, **kw)
+    if name == "central":
+        return CentralLaplace(d, epsilon)
+    raise ValueError(name)
+
+
+NAMES = ("rr", "sue", "oue", "cms", "hcms")
