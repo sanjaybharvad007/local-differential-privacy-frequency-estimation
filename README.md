@@ -206,3 +206,17 @@ Per-item error does fall by about 28%. But the raw estimates' errors cancel in a
 - **A realistic "rare item" simply cannot be estimated** at these settings (§4.6). No mechanism here changes that; it is what the privacy guarantee means.
 
 ---
+
+## 6. Limitations
+
+- **Simulated populations only.** Synthetic Zipf data and word frequencies from source code. No real telemetry, and nothing about how real populations differ.
+- **One report per user.** Real systems collect repeatedly, and privacy loss accumulates across reports. Nothing here handles that (no budget accounting, no memoization as in RAPPOR).
+- **A known, fixed domain.** The server must already have the list of candidate items. Discovering unknown strings (Apple's sequence fragment puzzle, or prefix trees) is not implemented.
+- **The sketch estimators follow the published description**; they were validated here by unbiasedness and privacy checks, not against Apple's implementation, which is not public.
+- **Bulk simulation** draws totals from binomial distributions for four of the five mechanisms. It is tested against per-user encoding on small populations, not at a million users.
+- **ε is not interpreted.** The tables say what each ε costs in accuracy. They do not say which ε is acceptable; that is a policy question.
+- **Hash functions** are simple multiply-add-modulo functions, adequate for simulation and not cryptographic.
+- **No attack experiments.** The guarantee is checked mathematically; I did not build an adversary that tries to infer items from reports.
+- **No heavy-hitter search over huge domains**, no numeric (mean) estimation, no shuffling or secure aggregation models.
+
+---
