@@ -48,3 +48,24 @@ All data is simulated: the populations are synthetic or drawn from word frequenc
 | 8 | **Clipping negative estimates looks like an improvement and is a trap.** It lowers error by 28% and inflates the total count to 223% of the users, turning unbiased noise into systematic over-counting of rare items. | §4.7 |
 
 ---
+
+## 2. How it works
+
+Each of n users holds one item out of d. A mechanism is ε-locally-differentially-private if for any two items and any report, the report is at most e^ε times more likely under one item than the other. Whoever sees a report can therefore never be confident which item produced it.
+
+| Mechanism | What a device sends | Bits |
+|---|---|---:|
+| Randomized response | Its true item with probability e^ε / (e^ε + d − 1); otherwise a different item chosen uniformly | log₂ d |
+| Symmetric unary encoding (basic RAPPOR) | d bits with a one at its item, each bit flipped with probability 1 / (e^(ε/2) + 1) | d |
+| Optimized unary encoding | The same, but the one stays with probability ½ and each zero becomes one with probability 1 / (e^ε + 1) | d |
+| Count mean sketch | Picks one of k hash functions, writes its item's bucket as m entries of ±1, flips each with probability 1 / (e^(ε/2) + 1) | m |
+| Hadamard sketch | Takes the Hadamard transform of that bucket vector, sends one randomly chosen coordinate, flipped with probability 1 / (e^ε + 1) | 1 + indices |
+| Central model (baseline) | The true item, to a server trusted to add Laplace noise before publishing | log₂ d |
+
+In every case the server knows the flip probabilities, so it can subtract the expected noise: if a bit is one with probability p for holders and q for everyone else, and c of n reports had it set, then (c − nq) / (p − q) is an unbiased estimate of the number of holders.
+
+The sketches trade exactness for size. An item is identified only by its bucket under each of k hash functions; the server averages the item's k buckets and subtracts the share other items are expected to contribute by collision.
+
+Code: [`ldp/mechanisms.py`](ldp/mechanisms.py). Each mechanism has `encode` (one device), `aggregate` and `estimate` (the server), and `collect`, which simulates all users at once.
+
+---
