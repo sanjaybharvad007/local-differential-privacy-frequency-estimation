@@ -182,3 +182,17 @@ One run of the Hadamard sketch at ε = 2:
 | argumentparser | 56 | −2,305 |
 
 Common words come back within a few percent, with the occasional large miss (`and` is 30% low in this run). Below about a thousand users the estimate is noise.
+
+### 4.7 Negative estimates
+
+Unbiased estimates of small counts are negative about half the time. Setting them to zero is the obvious repair. Optimized unary encoding, 4,096 items:
+
+| ε | Estimates below zero | Error, raw | Error, clipped | Sum of all estimates, raw | Clipped |
+|---:|---:|---:|---:|---:|---:|
+| 0.5 | 49% | 3,965 | 2,827 | 104% of users | 725% |
+| 2 | 45% | 852 | 617 | 101% | 223% |
+| 4 | 40% | 276 | 207 | 100% | 133% |
+
+Per-item error does fall by about 28%. But the raw estimates' errors cancel in aggregate and the clipped ones' do not: at ε = 2 the clipped estimates claim 2.2 times as many users as exist, and every rare item is over-counted by 330 on average. Any downstream sum, ratio or ranking of rare items inherits that bias.
+
+---
