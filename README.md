@@ -129,3 +129,15 @@ For scale: the most common item here holds about 18% of users and the hundredth 
 | 3,000,000 | 0.291 | 0.049 | 0.108 | 0.118 |
 
 For the direct mechanisms each 100-fold increase in users cuts error 10-fold. This is the whole reason the method works at all, and the reason it only works at scale: with a thousand users nothing can be learned. The sketches follow the same line until collisions take over around a million users.
+
+### 4.4 More items
+
+![Domain](results/figures/fig3_domain.png)
+
+| Items | Randomized response | Optimized unary | Count mean sketch | Hadamard sketch |
+|---:|---|---|---|---|
+| 16 | 0.081 (4 bits) | 0.081 (16 bits) | 0.201 (1,030 bits) | 0.229 (17 bits) |
+| 1,024 | 0.502 (10) | 0.086 (1,024) | 0.130 (1,030) | 0.157 (17) |
+| 65,536 | 4.00 (16) | 0.085 (65,536) | 0.116 (1,030) | 0.147 (17) |
+
+This is why sketches exist. For a domain like "any word someone might type", randomized response is useless and unary encoding would send megabytes. A sketch's report size and error do not depend on the domain at all.
