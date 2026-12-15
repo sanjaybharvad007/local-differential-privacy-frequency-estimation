@@ -183,3 +183,63 @@ class CountMeanSketch(_Sketch):
             total = 2 * plus - users   # sum over users of the +-1 entry
             sketch[j] = self.k * (self.c / 2 * total + users / 2)
         return sketch
+
+
+class HadamardSketch(_Sketch):
+    """Apple's Hadamard count mean sketch: the same sketch from one bit per
+    device. The device takes the Hadamard transform of its bucket's one-hot
+    vector, samples a single coordinate, and flips it with probability
+    1 / (e^eps + 1). m must be a power of two."""
+
+    name = "Hadamard sketch (1 bit)"
+
+    def __init__(self, d, epsilon, k=64, m=1024, seed=0):
+        if m & (m - 1):
+            raise ValueError("m must be a power of two")
+        super().__init__(d, epsilon, k, m, seed)
+        self.flip = 1.0 / (math.exp(epsilon) + 1)
+        self.c = (math.exp(epsilon) + 1) / (math.exp(epsilon) - 1)
+
+    def bits(self):
+        return 1 + math.ceil(math.log2(self.k)) + math.ceil(math.log2(self.m))
+
+    def worst_ratio(self):
+        return (1 - self.flip) / self.flip
+
+    @staticmethod
+    def hadamard(rows, cols):
+        """Entry of the +-1 Hadamard matrix: (-1)^(number of shared one bits)."""
+        x = np.bitwise_and(rows, cols)
+        parity = np.zeros_like(x)
+        while np.any(x):
+            parity ^= x & 1
+            x = x >> 1
+        return 1 - 2 * parity
+
+    def encode(self, item, rng):
+        j, l = int(rng.integers(self.k)), int(rng.integers(self.m))
+        w = int(self.hadamard(np.array(self.h[j, item]), np.array(l)))
+        if rng.random() < self.flip:
+            w = -w
+        return j, l, w
+
+    def _finish(self, raw):
+        cols = np.arange(self.m)
+        return raw @ self.hadamard(cols[:, None], cols[None, :])   # back from the Hadamard basis
+
+    def aggregate(self, reports):
+        raw = np.zeros((self.k, self.m))
+        for j, l, w in reports:
+            raw[j, l] += self.k * self.c * w
+        return self._finish(raw)
+
+    def collect(self, counts, rng):
+        items = np.repeat(np.arange(self.d), np.asarray(counts))
+        n = len(items)
+        j = rng.integers(self.k, size=n)
+        l = rng.integers(self.m, size=n)
+        w = self.hadamard(self.h[j, items], l)
+        w = np.where(rng.random(n) < self.flip, -w, w)
+        raw = np.zeros(self.k * self.m)
+        np.add.at(raw, j * self.m + l, self.k * self.c * w)
+        return self._finish(raw.reshape(self.k, self.m))
