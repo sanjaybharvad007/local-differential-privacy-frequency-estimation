@@ -1,0 +1,1356 @@
+{
+ "privacy": {
+  "items": 1024,
+  "rows": [
+   {
+    "mechanism": "rr",
+    "epsilon": 0.5,
+    "worst_ratio": 1.6487212707001282,
+    "e_to_epsilon": 1.6487212707001282,
+    "probability_of_truthful_report": 0.001609059999270282,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "sue",
+    "epsilon": 0.5,
+    "worst_ratio": 1.648721270700128,
+    "e_to_epsilon": 1.6487212707001282,
+    "probability_of_truthful_report": 0.5621765008857981,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "oue",
+    "epsilon": 0.5,
+    "worst_ratio": 1.6487212707001282,
+    "e_to_epsilon": 1.6487212707001282,
+    "probability_of_truthful_report": 0.5,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "cms",
+    "epsilon": 0.5,
+    "worst_ratio": 1.648721270700128,
+    "e_to_epsilon": 1.6487212707001282,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.43782349911420193
+   },
+   {
+    "mechanism": "hcms",
+    "epsilon": 0.5,
+    "worst_ratio": 1.6487212707001284,
+    "e_to_epsilon": 1.6487212707001282,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.3775406687981454
+   },
+   {
+    "mechanism": "rr",
+    "epsilon": 1,
+    "worst_ratio": 2.7182818284590446,
+    "e_to_epsilon": 2.718281828459045,
+    "probability_of_truthful_report": 0.0026501251626454385,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "sue",
+    "epsilon": 1,
+    "worst_ratio": 2.718281828459046,
+    "e_to_epsilon": 2.718281828459045,
+    "probability_of_truthful_report": 0.6224593312018546,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "oue",
+    "epsilon": 1,
+    "worst_ratio": 2.7182818284590455,
+    "e_to_epsilon": 2.718281828459045,
+    "probability_of_truthful_report": 0.5,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "cms",
+    "epsilon": 1,
+    "worst_ratio": 2.718281828459046,
+    "e_to_epsilon": 2.718281828459045,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.3775406687981454
+   },
+   {
+    "mechanism": "hcms",
+    "epsilon": 1,
+    "worst_ratio": 2.7182818284590455,
+    "e_to_epsilon": 2.718281828459045,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.2689414213699951
+   },
+   {
+    "mechanism": "rr",
+    "epsilon": 2,
+    "worst_ratio": 7.389056098930651,
+    "e_to_epsilon": 7.38905609893065,
+    "probability_of_truthful_report": 0.007171132161385462,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "sue",
+    "epsilon": 2,
+    "worst_ratio": 7.389056098930652,
+    "e_to_epsilon": 7.38905609893065,
+    "probability_of_truthful_report": 0.7310585786300049,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "oue",
+    "epsilon": 2,
+    "worst_ratio": 7.38905609893065,
+    "e_to_epsilon": 7.38905609893065,
+    "probability_of_truthful_report": 0.5,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "cms",
+    "epsilon": 2,
+    "worst_ratio": 7.389056098930652,
+    "e_to_epsilon": 7.38905609893065,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.2689414213699951
+   },
+   {
+    "mechanism": "hcms",
+    "epsilon": 2,
+    "worst_ratio": 7.38905609893065,
+    "e_to_epsilon": 7.38905609893065,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.11920292202211755
+   },
+   {
+    "mechanism": "rr",
+    "epsilon": 4,
+    "worst_ratio": 54.59815003314423,
+    "e_to_epsilon": 54.598150033144236,
+    "probability_of_truthful_report": 0.050666521682006346,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "sue",
+    "epsilon": 4,
+    "worst_ratio": 54.598150033144215,
+    "e_to_epsilon": 54.598150033144236,
+    "probability_of_truthful_report": 0.8807970779778824,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "oue",
+    "epsilon": 4,
+    "worst_ratio": 54.598150033144236,
+    "e_to_epsilon": 54.598150033144236,
+    "probability_of_truthful_report": 0.5,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "cms",
+    "epsilon": 4,
+    "worst_ratio": 54.59815003314424,
+    "e_to_epsilon": 54.598150033144236,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.11920292202211755
+   },
+   {
+    "mechanism": "hcms",
+    "epsilon": 4,
+    "worst_ratio": 54.598150033144236,
+    "e_to_epsilon": 54.598150033144236,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.01798620996209156
+   },
+   {
+    "mechanism": "rr",
+    "epsilon": 8,
+    "worst_ratio": 2980.9579870417283,
+    "e_to_epsilon": 2980.9579870417283,
+    "probability_of_truthful_report": 0.7445028136382045,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "sue",
+    "epsilon": 8,
+    "worst_ratio": 2980.957987041732,
+    "e_to_epsilon": 2980.9579870417283,
+    "probability_of_truthful_report": 0.9820137900379085,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "oue",
+    "epsilon": 8,
+    "worst_ratio": 2980.9579870417283,
+    "e_to_epsilon": 2980.9579870417283,
+    "probability_of_truthful_report": 0.5,
+    "flip_probability": null
+   },
+   {
+    "mechanism": "cms",
+    "epsilon": 8,
+    "worst_ratio": 2980.957987041728,
+    "e_to_epsilon": 2980.9579870417283,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.01798620996209156
+   },
+   {
+    "mechanism": "hcms",
+    "epsilon": 8,
+    "worst_ratio": 2980.9579870417283,
+    "e_to_epsilon": 2980.9579870417283,
+    "probability_of_truthful_report": null,
+    "flip_probability": 0.0003353501304664781
+   }
+  ]
+ },
+ "epsilon": {
+  "users": 1000000,
+  "items": 1024,
+  "rows": [
+   {
+    "rmse_users": 49404.1070904125,
+    "rmse_percent_of_users": 4.94041070904125,
+    "top10_relative_error": 1.5327603499091698,
+    "bits_per_report": 10,
+    "theory_rmse_users": 49334.943762811934,
+    "mechanism": "rr",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 3984.0776702282415,
+    "rmse_percent_of_users": 0.39840776702282416,
+    "top10_relative_error": 0.11193839675916199,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 3989.6022908140444,
+    "mechanism": "sue",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 3950.820520378067,
+    "rmse_percent_of_users": 0.3950820520378067,
+    "top10_relative_error": 0.10860080615636472,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 3958.7585072382285,
+    "mechanism": "oue",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 4073.583837919163,
+    "rmse_percent_of_users": 0.4073583837919163,
+    "top10_relative_error": 0.1260620623591034,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 4173.868232261533,
+    "rmse_percent_of_users": 0.41738682322615334,
+    "top10_relative_error": 0.1290641136377633,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 5.602774236380682,
+    "rmse_percent_of_users": 0.0005602774236380683,
+    "top10_relative_error": 0.00016913314906251837,
+    "bits_per_report": 10,
+    "theory_rmse_users": 5.656854249492381,
+    "mechanism": "central",
+    "epsilon": 0.5
+   },
+   {
+    "rmse_users": 18791.807663377163,
+    "rmse_percent_of_users": 1.8791807663377162,
+    "top10_relative_error": 0.5697521951557537,
+    "bits_per_report": 10,
+    "theory_rmse_users": 18645.367587895227,
+    "mechanism": "rr",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 1974.7378196725654,
+    "rmse_percent_of_users": 0.19747378196725654,
+    "top10_relative_error": 0.06174370221018418,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 1979.3175816509997,
+    "mechanism": "sue",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 1917.8043370671885,
+    "rmse_percent_of_users": 0.19178043370671885,
+    "top10_relative_error": 0.0527112116587823,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 1919.289175536393,
+    "mechanism": "oue",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 2213.1671144124953,
+    "rmse_percent_of_users": 0.22131671144124954,
+    "top10_relative_error": 0.07441401946053175,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 2364.0638916010307,
+    "rmse_percent_of_users": 0.23640638916010306,
+    "top10_relative_error": 0.07983292751723946,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 2.8013871181903403,
+    "rmse_percent_of_users": 0.00028013871181903403,
+    "top10_relative_error": 8.456657453125723e-05,
+    "bits_per_report": 10,
+    "theory_rmse_users": 2.8284271247461903,
+    "mechanism": "central",
+    "epsilon": 1
+   },
+   {
+    "rmse_users": 5008.590346577338,
+    "rmse_percent_of_users": 0.5008590346577338,
+    "top10_relative_error": 0.14914478901085,
+    "bits_per_report": 10,
+    "theory_rmse_users": 5037.256281568794,
+    "mechanism": "rr",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 954.8519723039971,
+    "rmse_percent_of_users": 0.09548519723039971,
+    "top10_relative_error": 0.0298649401081222,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 959.5173756674716,
+    "mechanism": "sue",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 850.1195639274351,
+    "rmse_percent_of_users": 0.0850119563927435,
+    "top10_relative_error": 0.02433074328957341,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 851.4917635927611,
+    "mechanism": "oue",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 1361.3836685198403,
+    "rmse_percent_of_users": 0.13613836685198402,
+    "top10_relative_error": 0.051901512025470775,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 1628.8006076915874,
+    "rmse_percent_of_users": 0.16288006076915873,
+    "top10_relative_error": 0.06165215978123019,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 1.4006935590951706,
+    "rmse_percent_of_users": 0.00014006935590951707,
+    "top10_relative_error": 4.228328726563164e-05,
+    "bits_per_report": 10,
+    "theory_rmse_users": 1.4142135623730951,
+    "mechanism": "central",
+    "epsilon": 2
+   },
+   {
+    "rmse_users": 629.8953387092806,
+    "rmse_percent_of_users": 0.06298953387092807,
+    "top10_relative_error": 0.028693321247019888,
+    "bits_per_report": 10,
+    "theory_rmse_users": 627.2014106460701,
+    "mechanism": "rr",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 422.87255657871384,
+    "rmse_percent_of_users": 0.042287255657871385,
+    "top10_relative_error": 0.011663546857279817,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 425.4590641196608,
+    "mechanism": "sue",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 276.36846555550267,
+    "rmse_percent_of_users": 0.027636846555550265,
+    "top10_relative_error": 0.008686907102715363,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 277.4858416893934,
+    "mechanism": "oue",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 1041.3800529409937,
+    "rmse_percent_of_users": 0.10413800529409936,
+    "top10_relative_error": 0.03901649549493211,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 1420.3446670357428,
+    "rmse_percent_of_users": 0.14203446670357428,
+    "top10_relative_error": 0.052480024851951114,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 0.7003467795475883,
+    "rmse_percent_of_users": 7.003467795475883e-05,
+    "top10_relative_error": 2.1141643632816128e-05,
+    "bits_per_report": 10,
+    "theory_rmse_users": 0.7071067811865476,
+    "mechanism": "central",
+    "epsilon": 4
+   },
+   {
+    "rmse_users": 28.086770293560164,
+    "rmse_percent_of_users": 0.0028086770293560166,
+    "top10_relative_error": 0.0030043904869291025,
+    "bits_per_report": 10,
+    "theory_rmse_users": 28.030264772967104,
+    "mechanism": "rr",
+    "epsilon": 8
+   },
+   {
+    "rmse_users": 136.7043286780485,
+    "rmse_percent_of_users": 0.013670432867804852,
+    "top10_relative_error": 0.004169480170633513,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 137.86028238589157,
+    "mechanism": "sue",
+    "epsilon": 8
+   },
+   {
+    "rmse_users": 48.295382517276316,
+    "rmse_percent_of_users": 0.004829538251727631,
+    "top10_relative_error": 0.005064118874619768,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 48.159254004050545,
+    "mechanism": "oue",
+    "epsilon": 8
+   },
+   {
+    "rmse_users": 963.19068360838,
+    "rmse_percent_of_users": 0.096319068360838,
+    "top10_relative_error": 0.037751343178252364,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 8
+   },
+   {
+    "rmse_users": 1389.890175957269,
+    "rmse_percent_of_users": 0.1389890175957269,
+    "top10_relative_error": 0.05187334478644281,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 8
+   },
+   {
+    "rmse_users": 0.3501733897737902,
+    "rmse_percent_of_users": 3.501733897737902e-05,
+    "top10_relative_error": 1.057082181640315e-05,
+    "bits_per_report": 10,
+    "theory_rmse_users": 0.3535533905932738,
+    "mechanism": "central",
+    "epsilon": 8
+   }
+  ]
+ },
+ "users": {
+  "epsilon": 2.0,
+  "items": 1024,
+  "rows": [
+   {
+    "rmse_users": 159.59307332907755,
+    "rmse_percent_of_users": 15.959307332907755,
+    "top10_relative_error": 4.717354186029565,
+    "bits_per_report": 10,
+    "theory_rmse_users": 159.2920300774784,
+    "mechanism": "rr",
+    "users": 1000
+   },
+   {
+    "rmse_users": 26.854387551627703,
+    "rmse_percent_of_users": 2.68543875516277,
+    "top10_relative_error": 0.8377741929003575,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 26.92653381826763,
+    "mechanism": "oue",
+    "users": 1000
+   },
+   {
+    "rmse_users": 30.482680094288416,
+    "rmse_percent_of_users": 3.0482680094288415,
+    "top10_relative_error": 0.8557737593301746,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "users": 1000
+   },
+   {
+    "rmse_users": 41.450624141141894,
+    "rmse_percent_of_users": 4.145062414114189,
+    "top10_relative_error": 1.1643302390861217,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "users": 1000
+   },
+   {
+    "rmse_users": 503.5933689029519,
+    "rmse_percent_of_users": 5.035933689029519,
+    "top10_relative_error": 1.3144331525885313,
+    "bits_per_report": 10,
+    "theory_rmse_users": 503.7256281568794,
+    "mechanism": "rr",
+    "users": 10000
+   },
+   {
+    "rmse_users": 85.12316295945337,
+    "rmse_percent_of_users": 0.8512316295945337,
+    "top10_relative_error": 0.25457831378578966,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 85.14917635927611,
+    "mechanism": "oue",
+    "users": 10000
+   },
+   {
+    "rmse_users": 97.02811000597676,
+    "rmse_percent_of_users": 0.9702811000597676,
+    "top10_relative_error": 0.3028579629034266,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "users": 10000
+   },
+   {
+    "rmse_users": 132.59185548555106,
+    "rmse_percent_of_users": 1.3259185548555106,
+    "top10_relative_error": 0.3655146082088053,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "users": 10000
+   },
+   {
+    "rmse_users": 1589.9849366646974,
+    "rmse_percent_of_users": 1.5899849366646972,
+    "top10_relative_error": 0.5104645206458667,
+    "bits_per_report": 10,
+    "theory_rmse_users": 1592.9203007747838,
+    "mechanism": "rr",
+    "users": 100000
+   },
+   {
+    "rmse_users": 267.33029264260483,
+    "rmse_percent_of_users": 0.2673302926426048,
+    "top10_relative_error": 0.08166388291269629,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 269.2653381826763,
+    "mechanism": "oue",
+    "users": 100000
+   },
+   {
+    "rmse_users": 315.7403666475341,
+    "rmse_percent_of_users": 0.3157403666475341,
+    "top10_relative_error": 0.1056078331748556,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "users": 100000
+   },
+   {
+    "rmse_users": 423.03115707356125,
+    "rmse_percent_of_users": 0.42303115707356126,
+    "top10_relative_error": 0.11409027702764811,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "users": 100000
+   },
+   {
+    "rmse_users": 5006.805442054579,
+    "rmse_percent_of_users": 0.5006805442054578,
+    "top10_relative_error": 0.17538630503491953,
+    "bits_per_report": 10,
+    "theory_rmse_users": 5037.256281568794,
+    "mechanism": "rr",
+    "users": 1000000
+   },
+   {
+    "rmse_users": 850.7807859087663,
+    "rmse_percent_of_users": 0.08507807859087664,
+    "top10_relative_error": 0.027357253803834736,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 851.4917635927611,
+    "mechanism": "oue",
+    "users": 1000000
+   },
+   {
+    "rmse_users": 1334.115554883112,
+    "rmse_percent_of_users": 0.1334115554883112,
+    "top10_relative_error": 0.04706530367999677,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "users": 1000000
+   },
+   {
+    "rmse_users": 1591.509530752261,
+    "rmse_percent_of_users": 0.15915095307522611,
+    "top10_relative_error": 0.05689400678092919,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "users": 1000000
+   },
+   {
+    "rmse_users": 8736.313935638898,
+    "rmse_percent_of_users": 0.2912104645212966,
+    "top10_relative_error": 0.1040087103978572,
+    "bits_per_report": 10,
+    "theory_rmse_users": 8724.783810422628,
+    "mechanism": "rr",
+    "users": 3000000
+   },
+   {
+    "rmse_users": 1468.3610372649764,
+    "rmse_percent_of_users": 0.04894536790883255,
+    "top10_relative_error": 0.015201195104103716,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 1474.8269967690894,
+    "mechanism": "oue",
+    "users": 3000000
+   },
+   {
+    "rmse_users": 3228.597450039341,
+    "rmse_percent_of_users": 0.10761991500131136,
+    "top10_relative_error": 0.03914771736360549,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "users": 3000000
+   },
+   {
+    "rmse_users": 3525.9029809375497,
+    "rmse_percent_of_users": 0.11753009936458499,
+    "top10_relative_error": 0.04561209317907357,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "users": 3000000
+   }
+  ]
+ },
+ "domain": {
+  "epsilon": 2.0,
+  "users": 1000000,
+  "rows": [
+   {
+    "rmse_users": 807.8046459090195,
+    "rmse_percent_of_users": 0.08078046459090196,
+    "top10_relative_error": 0.013392850670062342,
+    "bits_per_report": 4,
+    "theory_rmse_users": 812.9804226021083,
+    "mechanism": "rr",
+    "items": 16
+   },
+   {
+    "rmse_users": 806.1371340688636,
+    "rmse_percent_of_users": 0.08061371340688635,
+    "top10_relative_error": 0.013610696436595852,
+    "bits_per_report": 16,
+    "theory_rmse_users": 886.883115729638,
+    "mechanism": "oue",
+    "items": 16
+   },
+   {
+    "rmse_users": 2010.323472756583,
+    "rmse_percent_of_users": 0.2010323472756583,
+    "top10_relative_error": 0.022785286511288715,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 16
+   },
+   {
+    "rmse_users": 2292.1151636025097,
+    "rmse_percent_of_users": 0.22921151636025097,
+    "top10_relative_error": 0.025167164809250797,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 16
+   },
+   {
+    "rmse_users": 1413.39255210985,
+    "rmse_percent_of_users": 0.141339255210985,
+    "top10_relative_error": 0.0288261253095638,
+    "bits_per_report": 6,
+    "theory_rmse_users": 1360.699737691552,
+    "mechanism": "rr",
+    "items": 64
+   },
+   {
+    "rmse_users": 882.7464838195451,
+    "rmse_percent_of_users": 0.0882746483819545,
+    "top10_relative_error": 0.021902830732537515,
+    "bits_per_report": 64,
+    "theory_rmse_users": 860.0503828069089,
+    "mechanism": "oue",
+    "items": 64
+   },
+   {
+    "rmse_users": 1735.9394465572072,
+    "rmse_percent_of_users": 0.17359394465572073,
+    "top10_relative_error": 0.03178375012426324,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 64
+   },
+   {
+    "rmse_users": 1950.198919693215,
+    "rmse_percent_of_users": 0.1950198919693215,
+    "top10_relative_error": 0.030868854903909858,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 64
+   },
+   {
+    "rmse_users": 2597.6351097311126,
+    "rmse_percent_of_users": 0.25976351097311123,
+    "top10_relative_error": 0.049508788592049914,
+    "bits_per_report": 8,
+    "theory_rmse_users": 2561.004583528288,
+    "mechanism": "rr",
+    "items": 256
+   },
+   {
+    "rmse_users": 873.5296356339984,
+    "rmse_percent_of_users": 0.08735296356339985,
+    "top10_relative_error": 0.022624874754919946,
+    "bits_per_report": 256,
+    "theory_rmse_users": 853.2103556370555,
+    "mechanism": "oue",
+    "items": 256
+   },
+   {
+    "rmse_users": 1443.6758289773697,
+    "rmse_percent_of_users": 0.144367582897737,
+    "top10_relative_error": 0.026033929973136544,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 256
+   },
+   {
+    "rmse_users": 1735.262783576905,
+    "rmse_percent_of_users": 0.1735262783576905,
+    "top10_relative_error": 0.03654133924271624,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 256
+   },
+   {
+    "rmse_users": 5021.54956690819,
+    "rmse_percent_of_users": 0.502154956690819,
+    "top10_relative_error": 0.17855347196530139,
+    "bits_per_report": 10,
+    "theory_rmse_users": 5037.256281568794,
+    "mechanism": "rr",
+    "items": 1024
+   },
+   {
+    "rmse_users": 857.1926151353143,
+    "rmse_percent_of_users": 0.08571926151353143,
+    "top10_relative_error": 0.022925363327060043,
+    "bits_per_report": 1024,
+    "theory_rmse_users": 851.4917635927611,
+    "mechanism": "oue",
+    "items": 1024
+   },
+   {
+    "rmse_users": 1303.9489255067062,
+    "rmse_percent_of_users": 0.13039489255067063,
+    "top10_relative_error": 0.041284729129406915,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 1024
+   },
+   {
+    "rmse_users": 1574.147962874802,
+    "rmse_percent_of_users": 0.15741479628748023,
+    "top10_relative_error": 0.05387288498777102,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 1024
+   },
+   {
+    "rmse_users": 10004.018917990194,
+    "rmse_percent_of_users": 1.0004018917990194,
+    "top10_relative_error": 0.24599387342128068,
+    "bits_per_report": 12,
+    "theory_rmse_users": 10031.517194086275,
+    "mechanism": "rr",
+    "items": 4096
+   },
+   {
+    "rmse_users": 852.7161232792205,
+    "rmse_percent_of_users": 0.08527161232792205,
+    "top10_relative_error": 0.03081233957174585,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 851.0615733255206,
+    "mechanism": "oue",
+    "items": 4096
+   },
+   {
+    "rmse_users": 1226.8541956885183,
+    "rmse_percent_of_users": 0.12268541956885182,
+    "top10_relative_error": 0.03297619642410869,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 4096
+   },
+   {
+    "rmse_users": 1537.587327295405,
+    "rmse_percent_of_users": 0.1537587327295405,
+    "top10_relative_error": 0.04700362391133345,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 4096
+   },
+   {
+    "rmse_users": 20115.757978305563,
+    "rmse_percent_of_users": 2.0115757978305564,
+    "top10_relative_error": 0.7194057034713712,
+    "bits_per_report": 14,
+    "theory_rmse_users": 20041.457604534044,
+    "mechanism": "rr",
+    "items": 16384
+   },
+   {
+    "rmse_users": 854.5948537171175,
+    "rmse_percent_of_users": 0.08545948537171175,
+    "top10_relative_error": 0.030971260433343816,
+    "bits_per_report": 16384,
+    "theory_rmse_users": 850.9539917777932,
+    "mechanism": "oue",
+    "items": 16384
+   },
+   {
+    "rmse_users": 1195.262737551875,
+    "rmse_percent_of_users": 0.1195262737551875,
+    "top10_relative_error": 0.042147718635191386,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 16384
+   },
+   {
+    "rmse_users": 1491.8624659552638,
+    "rmse_percent_of_users": 0.14918624659552637,
+    "top10_relative_error": 0.05465737215145426,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 16384
+   },
+   {
+    "rmse_users": 40003.135469734574,
+    "rmse_percent_of_users": 4.000313546973458,
+    "top10_relative_error": 1.8774295453878107,
+    "bits_per_report": 16,
+    "theory_rmse_users": 40072.11687403612,
+    "mechanism": "rr",
+    "items": 65536
+   },
+   {
+    "rmse_users": 850.1250390567086,
+    "rmse_percent_of_users": 0.08501250390567086,
+    "top10_relative_error": 0.03172492740325866,
+    "bits_per_report": 65536,
+    "theory_rmse_users": 850.9270942656445,
+    "mechanism": "oue",
+    "items": 65536
+   },
+   {
+    "rmse_users": 1162.95252627334,
+    "rmse_percent_of_users": 0.116295252627334,
+    "top10_relative_error": 0.04618396266075473,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "items": 65536
+   },
+   {
+    "rmse_users": 1466.3874547967905,
+    "rmse_percent_of_users": 0.14663874547967906,
+    "top10_relative_error": 0.05401747258116964,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "items": 65536
+   }
+  ]
+ },
+ "sketch": {
+  "epsilon": 4.0,
+  "users": 1000000,
+  "items": 16384,
+  "rows": [
+   {
+    "rmse_users": 10967.356006619097,
+    "rmse_percent_of_users": 1.0967356006619098,
+    "top10_relative_error": 0.2626980185524626,
+    "bits_per_report": 66,
+    "k": 4,
+    "m": 64
+   },
+   {
+    "rmse_users": 5599.161436493443,
+    "rmse_percent_of_users": 0.5599161436493443,
+    "top10_relative_error": 0.26670948691414254,
+    "bits_per_report": 68,
+    "k": 16,
+    "m": 64
+   },
+   {
+    "rmse_users": 2854.464562925282,
+    "rmse_percent_of_users": 0.2854464562925282,
+    "top10_relative_error": 0.1320601610251288,
+    "bits_per_report": 70,
+    "k": 64,
+    "m": 64
+   },
+   {
+    "rmse_users": 1481.0769905752372,
+    "rmse_percent_of_users": 0.14810769905752372,
+    "top10_relative_error": 0.056442861487425756,
+    "bits_per_report": 72,
+    "k": 256,
+    "m": 64
+   },
+   {
+    "rmse_users": 5517.761365172977,
+    "rmse_percent_of_users": 0.5517761365172977,
+    "top10_relative_error": 0.09358186317968172,
+    "bits_per_report": 258,
+    "k": 4,
+    "m": 256
+   },
+   {
+    "rmse_users": 2834.22771045859,
+    "rmse_percent_of_users": 0.28342277104585906,
+    "top10_relative_error": 0.13513971960594912,
+    "bits_per_report": 260,
+    "k": 16,
+    "m": 256
+   },
+   {
+    "rmse_users": 1482.3417839916206,
+    "rmse_percent_of_users": 0.14823417839916206,
+    "top10_relative_error": 0.07030075666542827,
+    "bits_per_report": 262,
+    "k": 64,
+    "m": 256
+   },
+   {
+    "rmse_users": 826.5475789395869,
+    "rmse_percent_of_users": 0.08265475789395868,
+    "top10_relative_error": 0.0342418922109368,
+    "bits_per_report": 264,
+    "k": 256,
+    "m": 256
+   },
+   {
+    "rmse_users": 2802.253781314596,
+    "rmse_percent_of_users": 0.2802253781314596,
+    "top10_relative_error": 0.02952642270900453,
+    "bits_per_report": 1026,
+    "k": 4,
+    "m": 1024
+   },
+   {
+    "rmse_users": 1489.107574031239,
+    "rmse_percent_of_users": 0.1489107574031239,
+    "top10_relative_error": 0.06961757046253594,
+    "bits_per_report": 1028,
+    "k": 16,
+    "m": 1024
+   },
+   {
+    "rmse_users": 827.259705726351,
+    "rmse_percent_of_users": 0.08272597057263509,
+    "top10_relative_error": 0.019917396983198107,
+    "bits_per_report": 1030,
+    "k": 64,
+    "m": 1024
+   },
+   {
+    "rmse_users": 554.0180756443538,
+    "rmse_percent_of_users": 0.05540180756443537,
+    "top10_relative_error": 0.020124026204734063,
+    "bits_per_report": 1032,
+    "k": 256,
+    "m": 1024
+   },
+   {
+    "rmse_users": 1401.9676375706822,
+    "rmse_percent_of_users": 0.14019676375706822,
+    "top10_relative_error": 0.013444374700716466,
+    "bits_per_report": 4098,
+    "k": 4,
+    "m": 4096
+   },
+   {
+    "rmse_users": 845.1527758978787,
+    "rmse_percent_of_users": 0.08451527758978786,
+    "top10_relative_error": 0.01687201443750986,
+    "bits_per_report": 4100,
+    "k": 16,
+    "m": 4096
+   },
+   {
+    "rmse_users": 565.5444183178569,
+    "rmse_percent_of_users": 0.056554441831785686,
+    "top10_relative_error": 0.017309411898305038,
+    "bits_per_report": 4102,
+    "k": 64,
+    "m": 4096
+   },
+   {
+    "rmse_users": 460.6431519805795,
+    "rmse_percent_of_users": 0.04606431519805795,
+    "top10_relative_error": 0.018052536141001985,
+    "bits_per_report": 4104,
+    "k": 256,
+    "m": 4096
+   }
+  ],
+  "unary_encoding": {
+   "rmse_users": 276.7968510236695,
+   "rmse_percent_of_users": 0.027679685102366947,
+   "top10_relative_error": 0.011543197110984485,
+   "bits_per_report": 16384,
+   "theory_rmse_users": 275.83122556070606
+  }
+ },
+ "words": {
+  "users": 1000000,
+  "items": 4096,
+  "rows": [
+   {
+    "rmse_users": 98722.40987953865,
+    "rmse_percent_of_users": 9.872240987953866,
+    "top10_relative_error": 4.299770258463754,
+    "bits_per_report": 12,
+    "theory_rmse_users": 98659.19948024815,
+    "mechanism": "rr",
+    "epsilon": 0.5,
+    "top20_found": 0.005
+   },
+   {
+    "rmse_users": 3948.0024056310044,
+    "rmse_percent_of_users": 0.3948002405631004,
+    "top10_relative_error": 0.20264104256523638,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 3958.6659996463513,
+    "mechanism": "oue",
+    "epsilon": 0.5,
+    "top20_found": 0.475
+   },
+   {
+    "rmse_users": 4010.2766783649427,
+    "rmse_percent_of_users": 0.4010276678364943,
+    "top10_relative_error": 0.1922089595228716,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 0.5,
+    "top20_found": 0.485
+   },
+   {
+    "rmse_users": 4080.2854760943023,
+    "rmse_percent_of_users": 0.4080285476094302,
+    "top10_relative_error": 0.1922608720972389,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 0.5,
+    "top20_found": 0.475
+   },
+   {
+    "rmse_users": 37387.204944202174,
+    "rmse_percent_of_users": 3.7387204944202175,
+    "top10_relative_error": 1.6733451925500251,
+    "bits_per_report": 12,
+    "theory_rmse_users": 37257.582086018985,
+    "mechanism": "rr",
+    "epsilon": 1,
+    "top20_found": 0.025
+   },
+   {
+    "rmse_users": 1913.6029036260218,
+    "rmse_percent_of_users": 0.1913602903626022,
+    "top10_relative_error": 0.0982481153774903,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 1919.098360547517,
+    "mechanism": "oue",
+    "epsilon": 1,
+    "top20_found": 0.775
+   },
+   {
+    "rmse_users": 2004.555835579954,
+    "rmse_percent_of_users": 0.2004555835579954,
+    "top10_relative_error": 0.11590668036344767,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 1,
+    "top20_found": 0.7849999999999999
+   },
+   {
+    "rmse_users": 2181.406545039292,
+    "rmse_percent_of_users": 0.2181406545039292,
+    "top10_relative_error": 0.10526098212498232,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 1,
+    "top20_found": 0.7799999999999999
+   },
+   {
+    "rmse_users": 10045.882522739026,
+    "rmse_percent_of_users": 1.0045882522739027,
+    "top10_relative_error": 0.4819810341854428,
+    "bits_per_report": 12,
+    "theory_rmse_users": 10031.517194086275,
+    "mechanism": "rr",
+    "epsilon": 2,
+    "top20_found": 0.155
+   },
+   {
+    "rmse_users": 848.9838479547474,
+    "rmse_percent_of_users": 0.08489838479547474,
+    "top10_relative_error": 0.04367809588864772,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 851.0615733255206,
+    "mechanism": "oue",
+    "epsilon": 2,
+    "top20_found": 0.9
+   },
+   {
+    "rmse_users": 1025.7351286730486,
+    "rmse_percent_of_users": 0.10257351286730486,
+    "top10_relative_error": 0.0556670961424516,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 2,
+    "top20_found": 0.9
+   },
+   {
+    "rmse_users": 1361.9777281797342,
+    "rmse_percent_of_users": 0.13619777281797343,
+    "top10_relative_error": 0.07442933142463737,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 2,
+    "top20_found": 0.89
+   },
+   {
+    "rmse_users": 1209.9272182164816,
+    "rmse_percent_of_users": 0.12099272182164815,
+    "top10_relative_error": 0.07719715075087005,
+    "bits_per_report": 12,
+    "theory_rmse_users": 1209.4474844981364,
+    "mechanism": "rr",
+    "epsilon": 4,
+    "top20_found": 0.8450000000000001
+   },
+   {
+    "rmse_users": 275.083322146961,
+    "rmse_percent_of_users": 0.0275083322146961,
+    "top10_relative_error": 0.015022709481734713,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 276.1629418714088,
+    "mechanism": "oue",
+    "epsilon": 4,
+    "top20_found": 0.985
+   },
+   {
+    "rmse_users": 547.8748724079338,
+    "rmse_percent_of_users": 0.05478748724079338,
+    "top10_relative_error": 0.03971855149977919,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 4,
+    "top20_found": 0.9399999999999998
+   },
+   {
+    "rmse_users": 1096.2679152148914,
+    "rmse_percent_of_users": 0.10962679152148914,
+    "top10_relative_error": 0.06867090933569484,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 4,
+    "top20_found": 0.915
+   },
+   {
+    "rmse_users": 33.55062146114615,
+    "rmse_percent_of_users": 0.003355062146114615,
+    "top10_relative_error": 0.007250295607075697,
+    "bits_per_report": 12,
+    "theory_rmse_users": 33.64710130527424,
+    "mechanism": "rr",
+    "epsilon": 8,
+    "top20_found": 1.0
+   },
+   {
+    "rmse_users": 39.7540406175404,
+    "rmse_percent_of_users": 0.0039754040617540395,
+    "top10_relative_error": 0.006557222900478795,
+    "bits_per_report": 4096,
+    "theory_rmse_users": 39.83581141669714,
+    "mechanism": "oue",
+    "epsilon": 8,
+    "top20_found": 1.0
+   },
+   {
+    "rmse_users": 369.08437532104927,
+    "rmse_percent_of_users": 0.03690843753210493,
+    "top10_relative_error": 0.03231715355171387,
+    "bits_per_report": 1030,
+    "mechanism": "cms",
+    "epsilon": 8,
+    "top20_found": 0.99
+   },
+   {
+    "rmse_users": 1059.6118500191722,
+    "rmse_percent_of_users": 0.10596118500191722,
+    "top10_relative_error": 0.06731739011027874,
+    "bits_per_report": 17,
+    "mechanism": "hcms",
+    "epsilon": 8,
+    "top20_found": 0.9199999999999999
+   }
+  ],
+  "example_epsilon": 2.0,
+  "example_mechanism": "hcms",
+  "example": [
+   {
+    "word": "self",
+    "true": 45243,
+    "estimated": 46098.75367014604
+   },
+   {
+    "word": "the",
+    "true": 27735,
+    "estimated": 26284.083442063526
+   },
+   {
+    "word": "if",
+    "true": 27269,
+    "estimated": 25595.380390888462
+   },
+   {
+    "word": "is",
+    "true": 18313,
+    "estimated": 18661.034402339552
+   },
+   {
+    "word": "return",
+    "true": 17550,
+    "estimated": 17654.266201575992
+   },
+   {
+    "word": "def",
+    "true": 14329,
+    "estimated": 11553.198332196907
+   },
+   {
+    "word": "in",
+    "true": 13443,
+    "estimated": 13109.351791340563
+   },
+   {
+    "word": "to",
+    "true": 12227,
+    "estimated": 12736.085252154073
+   },
+   {
+    "word": "none",
+    "true": 11820,
+    "estimated": 11839.719830586539
+   },
+   {
+    "word": "and",
+    "true": 10773,
+    "estimated": 7539.268717142251
+   },
+   {
+    "word": "stack",
+    "true": 1530,
+    "estimated": 1761.5232725514559
+   },
+   {
+    "word": "tarfile",
+    "true": 314,
+    "estimated": 1025.5047445781079
+   },
+   {
+    "word": "argumentparser",
+    "true": 56,
+    "estimated": -2304.979094501299
+   }
+  ]
+ },
+ "postprocess": {
+  "users": 1000000,
+  "items": 4096,
+  "mechanism": "oue",
+  "rows": [
+   {
+    "epsilon": 0.5,
+    "negative_percent": 48.565673828125,
+    "rmse_raw": 3964.603466545755,
+    "rmse_clipped": 2827.150429510441,
+    "tail_bias_raw": 35.082187482166084,
+    "tail_bias_clipped": 1586.0206063021703,
+    "total_raw_percent": 104.02159765705707,
+    "total_clipped_percent": 725.0453687711038
+   },
+   {
+    "epsilon": 1,
+    "negative_percent": 47.508544921875,
+    "rmse_raw": 1922.5085102163523,
+    "rmse_clipped": 1377.2652832096283,
+    "tail_bias_raw": 13.147213080297474,
+    "tail_bias_clipped": 761.1298898614638,
+    "total_raw_percent": 101.9721361989913,
+    "total_clipped_percent": 394.11693296193675
+   },
+   {
+    "epsilon": 2,
+    "negative_percent": 45.362548828125,
+    "rmse_raw": 852.2930790204132,
+    "rmse_clipped": 617.2434159932558,
+    "tail_bias_raw": 5.000195454773062,
+    "tail_bias_clipped": 330.0222359190268,
+    "total_raw_percent": 100.96394369624056,
+    "total_clipped_percent": 222.6593794008256
+   },
+   {
+    "epsilon": 4,
+    "negative_percent": 39.5556640625,
+    "rmse_raw": 276.33727483290403,
+    "rmse_clipped": 207.38897863701007,
+    "tail_bias_raw": 2.466827113140029,
+    "tail_bias_clipped": 99.59184057851665,
+    "total_raw_percent": 100.45915807406601,
+    "total_clipped_percent": 133.2799162868757
+   }
+  ]
+ },
+ "labels": {
+  "rr": "randomized response",
+  "sue": "symmetric unary encoding",
+  "oue": "optimized unary encoding",
+  "cms": "count mean sketch",
+  "hcms": "Hadamard sketch (1 bit)",
+  "central": "central model"
+ },
+ "repeats": 20
+}
