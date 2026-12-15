@@ -196,3 +196,13 @@ Unbiased estimates of small counts are negative about half the time. Setting the
 Per-item error does fall by about 28%. But the raw estimates' errors cancel in aggregate and the clipped ones' do not: at ε = 2 the clipped estimates claim 2.2 times as many users as exist, and every rare item is over-counted by 330 on average. Any downstream sum, ratio or ranking of rare items inherits that bias.
 
 ---
+
+## 5. What did not work
+
+- **The sketches looked biased.** In the first check their largest error was 40 times what sampling noise allowed, while the three direct mechanisms were fine. The estimator is unbiased over the random choice of hash functions, and the check had used one fixed set: an item that shares buckets with a very popular one is over-estimated every time. The test now averages over hash seeds and passes. In a deployment the hash functions are fixed, so this "variance" behaves like a fixed error per item.
+- **The first bulk simulation of randomized response was wrong for large domains.** It scattered liars uniformly over all items including their own. Replaced by a uniform non-zero offset from the true item, which is exact.
+- **I expected the sketches to track unary encoding as ε grew.** They stop improving (§4.2).
+- **I expected clipping to be harmless.** It is not (§4.7).
+- **A realistic "rare item" simply cannot be estimated** at these settings (§4.6). No mechanism here changes that; it is what the privacy guarantee means.
+
+---
