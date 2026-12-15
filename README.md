@@ -154,3 +154,31 @@ Count mean sketch, ε = 4, 16,384 items. Optimized unary encoding on the same da
 | 4,096 | 0.140 | 0.085 | 0.057 | 0.046 |
 
 Error roughly halves for each fourfold increase in either dimension until privacy noise becomes the limit. More hash functions cost the device nothing (it still uses one); more buckets cost bits per report.
+
+### 4.6 Finding the most common words
+
+![Words](results/figures/fig4_words.png)
+
+Share of the true top 20 that appear in the estimated top 20:
+
+| ε | Randomized response | Optimized unary | Count mean sketch | Hadamard sketch |
+|---:|---:|---:|---:|---:|
+| 0.5 | 1% | 47% | 48% | 47% |
+| 1 | 3% | 78% | 78% | 78% |
+| 2 | 15% | 90% | 90% | 89% |
+| 4 | 85% | 98% | 94% | 92% |
+| 8 | 100% | 100% | 99% | 92% |
+
+One run of the Hadamard sketch at ε = 2:
+
+| Word | True count | Estimate |
+|---|---:|---:|
+| self | 45,243 | 46,099 |
+| the | 27,735 | 26,284 |
+| return | 17,550 | 17,654 |
+| and | 10,773 | 7,539 |
+| stack | 1,530 | 1,762 |
+| tarfile | 314 | 1,026 |
+| argumentparser | 56 | −2,305 |
+
+Common words come back within a few percent, with the occasional large miss (`and` is 30% low in this run). Below about a thousand users the estimate is noise.
