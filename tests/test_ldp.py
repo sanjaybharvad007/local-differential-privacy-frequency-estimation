@@ -56,3 +56,45 @@ def test_sketches_are_unbiased_over_the_choice_of_hash_functions(name):
     est = np.array([estimates(make(name, seed=s), COUNTS, 4, seed=s).mean(axis=0) for s in range(150)])
     err = est.mean(axis=0) - COUNTS
     assert np.all(np.abs(err) < 5 * est.std(axis=0) / np.sqrt(150))
+
+
+@pytest.mark.parametrize("name", M.NAMES)
+def test_bulk_simulation_matches_encoding_users_one_by_one(name):
+    """collect() samples the server's totals directly; here every user's
+    report is produced by encode() and summed by aggregate()."""
+    d = 12
+    counts = np.array([300, 200, 100, 50, 30, 20, 10, 5, 3, 2, 1, 0])
+    n = int(counts.sum())
+    mech = M.make(name, d, 1.5, **({"k": 4, "m": 16} if name in ("cms", "hcms") else {}))
+    rng = np.random.default_rng(5)
+    items = np.repeat(np.arange(d), counts)
+    slow, fast = [], []
+    for _ in range(60):
+        reports = [mech.encode(int(i), rng) for i in items]
+        if name == "rr":
+            reports = np.array(reports)
+        slow.append(mech.estimate(mech.aggregate(reports), n))
+        fast.append(mech.estimate(mech.collect(counts, rng), n))
+    slow, fast = np.array(slow), np.array(fast)
+    pooled = np.sqrt((slow.var(axis=0) + fast.var(axis=0)) / 60)
+    assert np.all(np.abs(slow.mean(axis=0) - fast.mean(axis=0)) < 5 * pooled + 1e-9)
+    assert np.allclose(slow.std(axis=0).mean(), fast.std(axis=0).mean(), rtol=0.25)
+
+
+def test_more_privacy_means_more_error_and_more_users_means_less():
+    for name in M.NAMES:
+        rmse = lambda eps, counts: float(np.sqrt(np.mean((estimates(make(name, eps=eps), counts, 30) - counts) ** 2)))
+        assert rmse(0.5, COUNTS) > rmse(2.0, COUNTS) > rmse(6.0, COUNTS) * 0.99
+        big = COUNTS * 16
+        rel = lambda counts: rmse(2.0, counts) / counts.sum()
+        assert rel(big) < rel(COUNTS) * 0.6 or name in ("cms", "hcms")   # sketches also carry collision error, which users do not reduce
+
+
+def test_randomized_response_never_reports_out_of_range_and_keeps_with_probability_p():
+    mech = M.RandomizedResponse(10, 1.0)
+    rng = np.random.default_rng(0)
+    reports = np.array([mech.encode(3, rng) for _ in range(20000)])
+    assert reports.min() >= 0 and reports.max() <= 9
+    assert np.mean(reports == 3) == pytest.approx(mech.p, abs=0.01)
+    others = np.bincount(reports, minlength=10)[np.arange(10) != 3]
+    assert others.std() / others.mean() < 0.1   # the rest are uniform
