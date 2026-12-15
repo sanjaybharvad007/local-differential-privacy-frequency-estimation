@@ -70,3 +70,51 @@ class RandomizedResponse:
         counts = np.asarray(counts, np.float64)
         n = counts.sum()
         return (counts * self.p * (1 - self.p) + (n - counts) * self.q * (1 - self.q)) / (self.p - self.q) ** 2
+
+
+class UnaryEncoding:
+    """Write the item as d bits with a single one, then flip bits: a one
+    stays one with probability p, a zero becomes one with probability q.
+    One report is d bits.
+
+    symmetric: p = e^(eps/2) / (e^(eps/2) + 1), q = 1 - p   (basic RAPPOR)
+    optimized: p = 1/2, q = 1 / (e^eps + 1)                 (least variance)
+    """
+
+    def __init__(self, d, epsilon, optimized=True):
+        self.d, self.epsilon, self.optimized = d, epsilon, optimized
+        self.name = "optimized unary encoding" if optimized else "symmetric unary encoding"
+        if optimized:
+            self.p, self.q = 0.5, 1.0 / (math.exp(epsilon) + 1)
+        else:
+            self.p = math.exp(epsilon / 2) / (math.exp(epsilon / 2) + 1)
+            self.q = 1 - self.p
+
+    def bits(self):
+        return self.d
+
+    def worst_ratio(self):
+        # Two items differ in two bit positions; the worst report has the
+        # one where the first item has it and a zero where the second does.
+        return (self.p / self.q) * ((1 - self.q) / (1 - self.p))
+
+    def encode(self, item, rng):
+        bits = rng.random(self.d) < self.q
+        bits[item] = rng.random() < self.p
+        return bits
+
+    def aggregate(self, reports):
+        return np.sum(reports, axis=0).astype(np.float64)
+
+    def collect(self, counts, rng):
+        counts = np.asarray(counts)
+        n = int(counts.sum())
+        return (rng.binomial(counts, self.p) + rng.binomial(n - counts, self.q)).astype(np.float64)
+
+    def estimate(self, observed, n):
+        return (observed - n * self.q) / (self.p - self.q)
+
+    def variance(self, counts):
+        counts = np.asarray(counts, np.float64)
+        n = counts.sum()
+        return (counts * self.p * (1 - self.p) + (n - counts) * self.q * (1 - self.q)) / (self.p - self.q) ** 2
