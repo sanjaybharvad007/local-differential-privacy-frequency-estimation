@@ -30,3 +30,9 @@ Server: with c = (e^(ε/2) + 1) / (e^(ε/2) − 1), add k·(c/2·v + 1/2) to row
 Estimate: average the item's bucket over the k rows, subtract n/m (the expected contribution of other items landing there by chance), and multiply by m/(m−1).
 
 Two items differ in at most two entries of v, each contributing a ratio of (1−f)/f with f the flip probability, hence the ε/2.
+
+## Hadamard sketch
+
+The one-hot bucket vector's Hadamard transform is a row of the ±1 Hadamard matrix. The client samples one coordinate l of it and flips it with probability 1 / (e^ε + 1): one bit. The server accumulates k·c·w at [j, l] with c = (e^ε + 1) / (e^ε − 1), and at the end multiplies the whole matrix by the Hadamard matrix to return to bucket space; the estimate is then the same as for the count mean sketch. Sampling one coordinate out of m costs variance; it is what buys the single bit.
+
+Hadamard entries are computed as (−1) to the number of one bits shared by the row and column indices, so no m×m matrix is needed on the client.
