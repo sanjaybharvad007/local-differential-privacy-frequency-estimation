@@ -36,3 +36,7 @@ Two items differ in at most two entries of v, each contributing a ratio of (1−
 The one-hot bucket vector's Hadamard transform is a row of the ±1 Hadamard matrix. The client samples one coordinate l of it and flips it with probability 1 / (e^ε + 1): one bit. The server accumulates k·c·w at [j, l] with c = (e^ε + 1) / (e^ε − 1), and at the end multiplies the whole matrix by the Hadamard matrix to return to bucket space; the estimate is then the same as for the count mean sketch. Sampling one coordinate out of m costs variance; it is what buys the single bit.
 
 Hadamard entries are computed as (−1) to the number of one bits shared by the row and column indices, so no m×m matrix is needed on the client.
+
+## Bulk simulation
+
+For unary encoding, bits are independent across positions and users, so a position's total is Binomial(n_i, p) + Binomial(n − n_i, q). For randomized response, holders who keep their item are Binomial(n_i, p) and the rest are scattered by adding a uniform non-zero offset. For the count mean sketch, users are split multinomially across hash functions and each row's bucket totals are binomial in the same way. The Hadamard sketch is simulated per user with vectorised arrays, because its sampled coordinate couples everything.
