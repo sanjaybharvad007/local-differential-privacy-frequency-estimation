@@ -21,3 +21,7 @@ With one set of hash functions an item colliding with a popular item in several 
 ## 3. Randomized response simulation
 
 The bulk simulator for large domains scattered non-truthful reports over all d items, including the true one. Replaced with "true item plus a uniform offset in 1..d−1", exact for any d.
+
+## 4. Tests
+
+36 tests passed after those two changes, including enumeration of every possible report on four-item domains.
