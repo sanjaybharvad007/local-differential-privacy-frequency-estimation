@@ -97,3 +97,22 @@ Worst-case likelihood ratio at 1,024 items, from each mechanism's own probabilit
 Separately, a brute-force check lists every possible report on a four-item domain, computes its exact probability under each item, and takes the largest ratio over all pairs. For all five mechanisms it never exceeds e^ε.
 
 It is worth reading the middle row plainly: at ε = 2 a report can be 7.4 times likelier under one item than another. At ε = 8, nearly 3,000 times: with 1,024 items, randomized response then tells the truth 74% of the time. Large ε is weak privacy.
+
+### 4.2 Accuracy against privacy
+
+The figure at the top. Error in percentage points, 1,000,000 users, 1,024 items:
+
+| ε | Randomized response | Symmetric unary | Optimized unary | Count mean sketch | Hadamard sketch | Central |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 4.94 | 0.398 | 0.395 | 0.407 | 0.417 | 0.0006 |
+| 1 | 1.88 | 0.198 | 0.192 | 0.221 | 0.236 | 0.0003 |
+| 2 | 0.501 | 0.096 | 0.085 | 0.136 | 0.163 | 0.0001 |
+| 4 | 0.063 | 0.042 | 0.028 | 0.104 | 0.142 | 0.0001 |
+| 8 | 0.0028 | 0.014 | 0.0048 | 0.096 | 0.139 | 0.00003 |
+
+- **Theory holds.** Measured error divided by the formula's prediction is between 0.99 and 1.01 in every cell for the four mechanisms that have a closed form.
+- **Randomized response** spreads its lies over 1,023 other items, so at small ε nearly every report is a lie and the signal drowns. At ε = 8 most reports are true and it wins.
+- **The two sketches flatten** from ε = 4: 0.104 to 0.096, and 0.142 to 0.139. What remains is collision error, which is not privacy noise (§4.5).
+- **The central model is in another league**, 600 to 700 times more accurate at ε ≤ 2. That gap is the price of not having to trust the server.
+
+For scale: the most common item here holds about 18% of users and the hundredth about 0.11%. An error of 0.09 points measures the first to within 1% of its value and is nearly as large as the hundredth item's entire share.
