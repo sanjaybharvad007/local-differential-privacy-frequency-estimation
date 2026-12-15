@@ -40,3 +40,7 @@ Hadamard entries are computed as (−1) to the number of one bits shared by the 
 ## Bulk simulation
 
 For unary encoding, bits are independent across positions and users, so a position's total is Binomial(n_i, p) + Binomial(n − n_i, q). For randomized response, holders who keep their item are Binomial(n_i, p) and the rest are scattered by adding a uniform non-zero offset. For the count mean sketch, users are split multinomially across hash functions and each row's bucket totals are binomial in the same way. The Hadamard sketch is simulated per user with vectorised arrays, because its sampled coordinate couples everything.
+
+## Exact privacy check
+
+`privacy.exact_worst_ratio` builds, for a tiny configuration, the full table of P(report | item) by enumerating reports (all 2^d bit vectors for unary encoding, all (j, v) for the sketch, and so on), checks each row sums to one, and returns the largest ratio between any two rows in any column. It shares no code with `worst_ratio()`.
