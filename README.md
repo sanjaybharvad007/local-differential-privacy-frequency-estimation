@@ -220,3 +220,67 @@ Per-item error does fall by about 28%. But the raw estimates' errors cancel in a
 - **No heavy-hitter search over huge domains**, no numeric (mean) estimation, no shuffling or secure aggregation models.
 
 ---
+
+## 7. Reproducing
+
+Requirements: Python 3.10+, `pip install -r requirements.txt`.
+
+```bash
+make test                                              # 36 tests, about 6 seconds
+python3 scripts/demo.py --mechanism hcms --epsilon 2   # what the server learns about word use
+python3 scripts/demo.py --mechanism rr --epsilon 2     # the same with randomized response
+python3 scripts/run_experiments.py                     # about 35 seconds
+python3 scripts/report.py
+```
+
+Everything is seeded. The word experiment depends on the Python version whose standard library is read (3.13 here).
+
+---
+
+## 8. Repository layout
+
+```
+ldp/
+  mechanisms.py   the five mechanisms and the central baseline
+  privacy.py      exact worst-case ratio by enumerating every report
+  data.py         Zipf and word-frequency populations
+scripts/
+  demo.py              simulate word reporting and print the server's view
+  run_experiments.py   seven experiments -> results/results.json
+  report.py            figures and tables
+tests/           36 tests
+results/         measurements, tables, figures
+docs/
+  DESIGN.md          estimators and simulation
+  EXPERIMENT_LOG.md  what was tried, in order
+```
+
+---
+
+## 9. Testing
+
+- **Guarantee, from parameters**: each mechanism's worst-case ratio equals e^ε at three values of ε.
+- **Guarantee, by enumeration**: on a four-item domain every possible report is listed with its exact probability under each item; the largest ratio never exceeds e^ε. This does not use the formula above.
+- **Unbiasedness and variance**: the direct mechanisms' estimates average to the truth within sampling error, and their spread matches the variance formula within 20%.
+- **Sketches** are unbiased when averaged over 150 sets of hash functions.
+- **Bulk simulation equals per-user encoding** in mean and spread for all five mechanisms.
+- **Monotonicity**: more privacy gives more error; more users give less.
+- **Randomized response** keeps the truth with probability p and lies uniformly.
+- **Hadamard matrix** is orthogonal with ±1 entries; hash buckets are evenly loaded; report sizes are as stated.
+- **Central model** is at least 20 times more accurate than the best local one.
+
+---
+
+## 10. References
+
+- Warner. *Randomized Response: A Survey Technique for Eliminating Evasive Answer Bias.* Journal of the American Statistical Association, 1965.
+- Dwork, McSherry, Nissim, Smith. *Calibrating Noise to Sensitivity in Private Data Analysis.* TCC 2006.
+- Kasiviswanathan, Lee, Nissim, Raskhodnikova, Smith. *What Can We Learn Privately?* FOCS 2008. (The local model.)
+- Erlingsson, Pihur, Korolova. *RAPPOR: Randomized Aggregatable Privacy-Preserving Ordinal Response.* CCS 2014.
+- Wang, Blocki, Li, Jha. *Locally Differentially Private Protocols for Frequency Estimation.* USENIX Security 2017. (Optimized unary encoding and the variance analysis.)
+- Apple Differential Privacy Team. *Learning with Privacy at Scale.* Apple Machine Learning Journal, 2017. (Count mean sketch and Hadamard count mean sketch.)
+- Tang, Korolova, Bai, Wang, Wang. *Privacy Loss in Apple's Implementation of Differential Privacy on MacOS 10.12.* 2017. [arXiv:1709.02753](https://arxiv.org/abs/1709.02753)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
