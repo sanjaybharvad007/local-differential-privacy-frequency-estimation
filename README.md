@@ -116,3 +116,16 @@ The figure at the top. Error in percentage points, 1,000,000 users, 1,024 items:
 - **The central model is in another league**, 600 to 700 times more accurate at ε ≤ 2. That gap is the price of not having to trust the server.
 
 For scale: the most common item here holds about 18% of users and the hundredth about 0.11%. An error of 0.09 points measures the first to within 1% of its value and is nearly as large as the hundredth item's entire share.
+
+### 4.3 More users
+
+![Users](results/figures/fig2_users.png)
+
+| Users | Randomized response | Optimized unary | Count mean sketch | Hadamard sketch |
+|---:|---:|---:|---:|---:|
+| 1,000 | 15.96 | 2.69 | 3.05 | 4.15 |
+| 100,000 | 1.59 | 0.267 | 0.316 | 0.423 |
+| 1,000,000 | 0.501 | 0.085 | 0.133 | 0.159 |
+| 3,000,000 | 0.291 | 0.049 | 0.108 | 0.118 |
+
+For the direct mechanisms each 100-fold increase in users cuts error 10-fold. This is the whole reason the method works at all, and the reason it only works at scale: with a thousand users nothing can be learned. The sketches follow the same line until collisions take over around a million users.
