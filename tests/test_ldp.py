@@ -98,3 +98,33 @@ def test_randomized_response_never_reports_out_of_range_and_keeps_with_probabili
     assert np.mean(reports == 3) == pytest.approx(mech.p, abs=0.01)
     others = np.bincount(reports, minlength=10)[np.arange(10) != 3]
     assert others.std() / others.mean() < 0.1   # the rest are uniform
+
+
+def test_hadamard_matrix_and_hashes():
+    idx = np.arange(16)
+    h = M.HadamardSketch.hadamard(idx[:, None], idx[None, :])
+    assert np.array_equal(h @ h.T, 16 * np.eye(16)) and set(np.unique(h)) == {-1, 1}
+    with pytest.raises(ValueError):
+        M.HadamardSketch(10, 1.0, k=2, m=12)
+    sk = M.CountMeanSketch(5000, 1.0, k=8, m=64)
+    assert sk.h.shape == (8, 5000) and sk.h.min() >= 0 and sk.h.max() < 64
+    load = np.bincount(sk.h[0], minlength=64)
+    assert load.max() < 3 * load.mean()   # buckets are evenly used
+
+
+def test_reports_cost_what_they_claim():
+    assert M.make("rr", 1024, 1).bits() == 10 and M.make("oue", 1024, 1).bits() == 1024
+    assert M.make("cms", 10 ** 6, 1, k=64, m=1024).bits() == 1030 and M.make("hcms", 10 ** 6, 1, k=64, m=1024).bits() == 17
+
+
+def test_central_model_is_far_more_accurate():
+    local = np.sqrt(np.mean((estimates(make("oue"), COUNTS, 50) - COUNTS) ** 2))
+    central = np.sqrt(np.mean((estimates(M.make("central", D, EPS), COUNTS, 50) - COUNTS) ** 2))
+    assert central < local / 20
+
+
+def test_populations():
+    c = data.zipf_counts(10000, 100, seed=3)
+    assert c.sum() == 10000 and c[0] > c[50] and len(c) == 100
+    counts, words = data.word_counts(5000, d=200)
+    assert counts.sum() == 5000 and len(words) == 200 and len(set(words)) == 200 and "self" in words[:20]
