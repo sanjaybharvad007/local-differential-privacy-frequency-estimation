@@ -25,3 +25,11 @@ The bulk simulator for large domains scattered non-truthful reports over all d i
 ## 4. Tests
 
 36 tests passed after those two changes, including enumeration of every possible report on four-item domains.
+
+## 5. Experiments
+
+- Measured error over formula: 0.990 to 1.008 in all twenty cells.
+- Sketches flatten from ε = 4 (0.104 → 0.096; 0.142 → 0.139).
+- Central model 600 to 700 times more accurate than the best local mechanism at ε ≤ 2, 80 times at ε = 8.
+- Randomized response error doubles per fourfold growth in items (0.50 at 1,024; 4.00 at 65,536).
+- Clipping negatives: error down 25 to 29%; total count up to 133% to 725% of users.
