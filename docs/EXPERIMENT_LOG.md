@@ -13,3 +13,7 @@
 | Hadamard sketch | 580.6 | 13.2 | 187.1 | |
 
 The sketches' bias was 40 to 60 standard errors.
+
+## 2. Not a bug: fixed hash functions
+
+With one set of hash functions an item colliding with a popular item in several rows is over-estimated in every run. Averaging over 150 sets of hash functions the bias disappears. The test was changed to do that, and the README states that in deployment this is a fixed per-item error.
